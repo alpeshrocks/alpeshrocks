@@ -1,86 +1,57 @@
-# Hi, I’m Alpesh 👋  
-*Data Science | AI | Data Engineering | SWE @ USC (MSCS)*  
-🌎 Building projects that make data meaningful & technology human.  
+# Hi, I'm Alpesh 👋
 
----
+**I build AI agents, and the parts around them that make them safe to use: evals, permissions, approvals and crash recovery.**
 
-## 🚀 About Me  
-- 🎓 Master’s in **Computer Science (Data Science specialization)** at **USC**, GPA 3.9/4.0  
-- 🔭 Currently working at **USC ITS** improving student learning environments with tech that impacts **260+ classrooms** daily.  
-- 🌱 Passionate builder — from a **COVID-19 grocery delivery startup** that supported families in lockdown to advanced **AI/ML and Data Engineering systems**.  
-- 🛹 National-level skater, avid traveler (Thailand, Bhutan, Japan, Yosemite 🌲), and believer in learning by stepping into the unknown.  
+MS in Computer Science (Data Science), University of Southern California. Background in data engineering and full-stack development.
 
----
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![SQL](https://img.shields.io/badge/SQL-003B57?logo=postgresql&logoColor=white)
+![Spark](https://img.shields.io/badge/Apache_Spark-E25A1C?logo=apachespark&logoColor=white)
+![Airflow](https://img.shields.io/badge/Apache_Airflow-017CEE?logo=apacheairflow&logoColor=white)
 
-## 🧑‍💻 Skills & Tools  
+## Agents tested with real models
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)  
-![SQL](https://img.shields.io/badge/SQL-003B57?logo=postgresql&logoColor=white)  
-![Spark](https://img.shields.io/badge/Apache_Spark-E25A1C?logo=apachespark&logoColor=white)  
-![AWS](https://img.shields.io/badge/AWS-232F3E?logo=amazonaws&logoColor=white)  
-![Airflow](https://img.shields.io/badge/Apache_Airflow-017CEE?logo=apacheairflow&logoColor=white)  
-![LangChain](https://img.shields.io/badge/LangChain-121D33?logo=chainlink&logoColor=white)  
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)  
-![PowerBI](https://img.shields.io/badge/Power_BI-F2C811?logo=powerbi&logoColor=black)  
+Working apps with a web interface, scored on a local 7B model. Each README lists every failure, not only the wins.
 
-> **Certifications**: Microsoft DP-100, DP-203, AI-203, PL-300 🏅
+| Project | What it does | What I found |
+| --- | --- | --- |
+| [enterprise-ops-agent](https://github.com/alpeshrocks/enterprise-ops-agent) | Handles customer requests across a CRM, billing and support, with permissions, manager approval and an audit log | Rules written only in the prompt were broken 8 times in 27 tasks. The same rules enforced by the server were never broken. |
+| [data-analyst-agent](https://github.com/alpeshrocks/data-analyst-agent) | Answers business questions by writing SQL over a messy warehouse | The same model went from 4 to 31 correct answers out of 42 when the data was modelled clearly. |
 
----
+## Agent engineering
 
-## 🌟 Featured Projects  
+Eight repositories that work as one system. The evaluation harness scores the other seven.
 
-### 📊 [VIBE Dashboard](https://github.com/)  
-*Shure microphone health + AV monitoring for 260+ USC classrooms*  
-- Real-time battery + device monitoring system → ensures uninterrupted lectures.  
-- MERN stack + Power BI → live dashboards for AV teams.  
-🔧 Tech: React, Node.js, MongoDB, Power BI, REST APIs  
+| Project | What it does | Measured result |
+| --- | --- | --- |
+| [agent-eval-harness](https://github.com/alpeshrocks/agent-eval-harness) | Runs any agent on a task suite and flags regressions | Confidence intervals on every score, and a pass/fail gate for CI |
+| [durable-agent-orchestrator](https://github.com/alpeshrocks/durable-agent-orchestrator) | Multi-agent workflows that survive crashes and wait for a human | 200 of 200 runs resumed correctly after 388 forced kills, with no duplicated side effects |
+| [coding-agent-from-scratch](https://github.com/alpeshrocks/coding-agent-from-scratch) | Terminal coding agent with a sandbox, no framework | A verification gate cut false "done" claims from 12 of 12 to 4 of 12 |
+| [injection-redteam-guardrails](https://github.com/alpeshrocks/injection-redteam-guardrails) | Prompt-injection tests and defences | Layered defences cut worst-case attack success from 100% to 11.4% |
+| [fpga-toolchain-mcp](https://github.com/alpeshrocks/fpga-toolchain-mcp) | MCP server for open-source chip design tools | Results 20.7 times smaller than the raw tool logs |
+| [agentic-rag-measured](https://github.com/alpeshrocks/agentic-rag-measured) | Retrieval where each technique has to earn its place | Only 1 of 10 comparisons showed a clear gain, and the README says so |
+| [agent-memory-system](https://github.com/alpeshrocks/agent-memory-system) | Long-term memory with rules for writing, recalling and forgetting | 72% of answers supported using 54 tokens, against 363 for full history |
+| [gpt-from-scratch-toolcalling](https://github.com/alpeshrocks/gpt-from-scratch-toolcalling) | A 3.4M-parameter GPT trained on a laptop to call tools | 100% valid JSON with constrained decoding |
 
----
+Most results in this table come from scripted or simulated agents, which test the machinery rather than a language model. Each README says exactly what was run and what was not. Start with the [system overview](https://github.com/alpeshrocks/portfolio-profile).
 
-### 🍜 [LA Food Scenes](https://github.com/)  
-*Multi-source trend analytics for LA dining*  
-- Scrapes **Yelp, Reddit, Google Maps, EaterLA** → extracts signature dishes + trends.  
-- Generates weekly **“Food Buzz Digest”** and answers queries via **RAG + LangChain**.  
-🔧 Tech: Python, LangChain, FAISS, NLP, Power BI  
+## Products and earlier work
 
----
+- **[CircuitSense](https://github.com/alpeshrocks/CircuitSense)**: a small chip-analysis pipeline in C++ and Python, with an agent that uses tools to suggest design improvements.
+- **VIBE Dashboard**, USC ITS: live microphone and AV monitoring for more than 260 classrooms, built with React, Node.js, MongoDB and Power BI.
+- **[LA Food Scenes](https://github.com/alpeshrocks/LA_food_scenes)**: restaurant trends gathered from several public sources.
 
-### 🧭 [Code-Atlas-RAG](https://github.com/)  
-*Semantic search engine for large codebases*  
-- Built **RAG pipeline** with embeddings + FastAPI for developer productivity.  
-- Delivers **explanations + modular APIs** for seamless integration.  
-🔧 Tech: Python, FAISS, LangChain, FastAPI, Docker  
+## Research and certifications
 
----
+- Papers at IEEE WCONF 2024 (Unity ML-Agents), IEEE ASIACON 2024 (bird species recognition) and ICDAI 2024 (exoplanet exploration).
+- Microsoft certifications: DP-100, DP-203, AI-203 and PL-300.
 
-### 📈 Internship Job Tracker AI  
-*End-to-end AI-powered job application pipeline*  
-- Scrapes job boards hourly → tracks status (“Applied ✅ | Pending ⏳”).  
-- Frontend dashboard with analytics + cold-mail automation.  
-🔧 Tech: Python, MongoDB, FastAPI, React, Airflow  
+## Away from the keyboard
 
----
+National-level skater, football player and traveller. I also started a grocery delivery service that supported families during the COVID-19 lockdowns.
 
-## 🏆 Achievements & Publications  
-- 📄 Research: IEEE WCONF 2024 (Unity ML-Agents), IEEE ASIACON 2024 (Bird Species CV), ICDAI-2024 (Exoplanet Exploration).  
-- 🏅 Microsoft Azure Certified (AI-203, DP-100, DP-203, PL-300).  
-- 👨‍💻 Leadership: Student Engineer & Team Lead @ USC ITS (impacting thousands of students).  
-- 🚀 Founder: Grocery delivery startup during COVID-19, supporting local families in crisis.  
-
----
-
-## 🌊 Beyond Tech  
-- 🛹 National-level skater | ⚽ Football & racket sports player.  
-- 🌍 Explorer: 8+ countries traveled → passionate about cultures, nature & people.  
-- 🌿 Motto: *“Build things that matter. Leave systems better than you found them.”*  
-
----
-
-## 📫 Let’s Connect!  
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/)  
-[![GitHub](https://img.shields.io/badge/GitHub-12100E?logo=github&logoColor=white)](https://github.com/)  
-[![Portfolio](https://img.shields.io/badge/Portfolio-000000?logo=vercel&logoColor=white)](https://)  
-📧 alpeshsh@usc.edu  
-
----
-✨ *“Thank you for visiting my profile — feel free to check out my repos, they’re built with equal parts curiosity, caffeine, and code.”*  
+*Build things that matter. Leave systems better than you found them.*
