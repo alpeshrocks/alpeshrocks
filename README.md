@@ -21,6 +21,21 @@ Across 27 tasks, I checked what actually changed in the database. With the rules
 | [How much does the SQL schema matter?](https://github.com/alpeshrocks/data-analyst-agent#results) | Qwen 2.5 Coder 7B answered **4 of 42** questions correctly on raw tables, **8** with written definitions and **31** with clean SQL views. |
 | [Does seeing both sides of a gap help?](https://github.com/alpeshrocks/masked-diffusion-vs-gpt#what-i-found) | I trained a GPT and a masked diffusion model from scratch at 3.4M parameters each. On 32-token gaps, GPT matched **5.1%** of the missing tokens. Diffusion matched **3.3%** at 32 steps, even with both sides visible. |
 
+## Inference and systems
+
+| Project | Stack | What I measured |
+| --- | --- | --- |
+| [llm-inference-engine-cpp](https://github.com/alpeshrocks/llm-inference-engine-cpp) | C++20, ARM64 NEON, GGUF v3 | `simd_q8_0_mt` hit **53.14 GB/s** (**53.1%** of M3's 100 GB/s) on `ffn_8192x2048`. `simd_q4_0_mt` ran **15.94x** faster than scalar Q4_0 and sped up 6-layer decode **3.91x** (177.95 to 695.26 tok/s). All 7 golden checks pass. |
+| [llm-constrained-decoding](https://github.com/alpeshrocks/llm-constrained-decoding) | Python, C++20 NEON | At 128,256 tokens, split-vocab cached masking dropped latency from **8.93 ms** to **10.1 µs** p50, compiled **10.9x** faster, and used **91x** less mask memory than a full FSM. C++20 NEON bitmask apply took **10.8 µs** p50 (**6.4x** vs. NumPy). Jump-forward skipped **50.0%** to **67.9%** of forward passes with **100%** schema validity. |
+| [llm-prefix-aware-router](https://github.com/alpeshrocks/llm-prefix-aware-router) | C++20, Python `asyncio` | Native radix-prefix lookup took **0.208 µs** P50 across 10k cached prefixes. On simulated 4-worker SSE multi-turn agent traces, prefix and disaggregated routing raised cache hits from **53.6%** to **84.0%**, and `pd_disaggregated` lowered TTFT P50 from **83.9** to **28.6 ms**. |
+| [llm-speculative-decoding](https://github.com/alpeshrocks/llm-speculative-decoding) | Python, PyTorch | Lossless rejection sampling matched the oracle (`TVD=0.0032`, `p=0.7124`), `K=8` hit **5.45 tok/pass**, prompt lookup cut code-edit target passes **3.64x**, and tree `2x2x1` averaged **2.79** accepted tokens per round vs. **2.52** for linear `K=3`. Analytical batching flips below `1.00x` at `B=16` on M3 and `B=128` on T4 and A100. |
+| [llm-triton-kernels](https://github.com/alpeshrocks/llm-triton-kernels) | Triton, PyTorch | Four `@triton.jit` kernels (`rmsnorm_rope`, `flash_attention`, `paged_attention`, `w4a16_gemv`) passed CPU reference checks (`max_abs_err <= 3.28e-6`), paired with A100-80GB roofline bounds and a Colab CUDA script. |
+| [gpt-systemverilog-accelerator](https://github.com/alpeshrocks/gpt-systemverilog-accelerator) | SystemVerilog, Python | Runs a 3.4M-parameter GPT in simulation across **2,097,152** logits with **0** differences against the integer golden model. |
+| [agent-llm-inference-server](https://github.com/alpeshrocks/agent-llm-inference-server) | Python | On a simulated clock, prefix reuse saved **62%** of prompt work for agents and **22%** for chat under tight memory. Soft holds saved another **12%** to **27%**. |
+| [llm-inference-benchmark](https://github.com/alpeshrocks/llm-inference-benchmark) | Python, `vLLM` (Colab T4) | Roofline model and open-loop Poisson load generator. On `Qwen2.5-3B-Instruct` on a T4, goodput peaked at **2.98 rps** (4 rps offered) and fell to **1.11 rps** at 6 rps once TPOT passed 40 ms. |
+| [llm-kv-cache-compression](https://github.com/alpeshrocks/llm-kv-cache-compression) | Python, PyTorch (Colab T4) | On `Qwen2.5-1.5B-Instruct` at 4,096 context, `kivi_4bit` (5.18 bits/elem) kept **100%** needle recall vs. **33%** for sliding window and StreamingLLM. |
+| [llm-quantization-lab](https://github.com/alpeshrocks/llm-quantization-lab) | Python, PyTorch (Colab T4) | From-scratch RTN, SmoothQuant, GPTQ, AWQ, and QuaRot. On `Qwen2.5-1.5B-Instruct`, 8-bit kept **100%** JSON, tool, and needle accuracy while 4-bit SmoothQuant dropped to **0%** JSON and tool accuracy. |
+
 ## Open source
 
 Selected pull requests
