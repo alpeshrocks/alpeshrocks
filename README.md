@@ -19,7 +19,7 @@ Across 27 tasks, I checked what actually changed in the database. With the rules
 | --- | --- |
 | [Can a workflow survive a crash mid‑send?](https://github.com/alpeshrocks/durable-agent-orchestrator#measured) | I killed worker processes **388 times** across 200 scripted runs. All 200 matched the uninterrupted runs. The mock ledger recorded no duplicate sends. |
 | [How much does the SQL schema matter?](https://github.com/alpeshrocks/data-analyst-agent#results) | Qwen 2.5 Coder 7B answered **4 of 42** questions correctly on raw tables, **8** with written definitions and **31** with clean SQL views. |
-| [Does seeing both sides of a gap help?](https://github.com/alpeshrocks/diffusion-vs-gpt#what-i-found) | I trained a GPT and a masked diffusion model from scratch at 3.4M parameters each. On 32-token gaps, GPT matched **5.1%** of the missing tokens. Diffusion matched **3.3%** at 32 steps, even with both sides visible. |
+| [Does seeing both sides of a gap help?](https://github.com/alpeshrocks/masked-diffusion-vs-gpt#what-i-found) | I trained a GPT and a masked diffusion model from scratch at 3.4M parameters each. On 32-token gaps, GPT matched **5.1%** of the missing tokens. Diffusion matched **3.3%** at 32 steps, even with both sides visible. |
 
 ## Open source
 
@@ -32,8 +32,8 @@ Selected pull requests
 <details>
 <summary><strong>More projects, research and earlier work</strong></summary>
 
-- I built an [evaluation harness](https://github.com/alpeshrocks/agent-eval-harness) with confidence intervals and CI regression checks. The [system overview](https://github.com/alpeshrocks/portfolio-profile) connects it to my experiments in [retrieval](https://github.com/alpeshrocks/agentic-rag-measured), [memory](https://github.com/alpeshrocks/agent-memory-system), [prompt injection](https://github.com/alpeshrocks/injection-redteam-guardrails) and [coding agents](https://github.com/alpeshrocks/coding-agent-from-scratch).
-- I trained a [small GPT to call tools](https://github.com/alpeshrocks/gpt-from-scratch-toolcalling) and built an [MCP server for FPGA tools](https://github.com/alpeshrocks/fpga-toolchain-mcp). [CircuitSense](https://github.com/alpeshrocks/CircuitSense) brings my C++ and Python work into chip design.
+- I built an [evaluation harness](https://github.com/alpeshrocks/agent-eval-harness) with confidence intervals and CI regression checks. The [system overview](https://github.com/alpeshrocks/agentic-ai-portfolio-overview) connects it to my experiments in [retrieval](https://github.com/alpeshrocks/agentic-rag-ablation-benchmark), [memory](https://github.com/alpeshrocks/agent-memory-system), [prompt injection](https://github.com/alpeshrocks/prompt-injection-redteam-guardrails) and [coding agents](https://github.com/alpeshrocks/coding-agent-from-scratch).
+- I trained a [small GPT to call tools](https://github.com/alpeshrocks/pytorch-gpt-tool-calling) and built an [MCP server for FPGA tools](https://github.com/alpeshrocks/fpga-toolchain-mcp). [CircuitSense](https://github.com/alpeshrocks/CircuitSense) brings my C++ and Python work into chip design.
 - At USC, I worked on the VIBE dashboard for live AV monitoring across 260+ classrooms. I have an MS in Computer Science (Data Science) from USC and a background in data engineering and full-stack development.
 - My research includes papers on Unity ML-Agents at IEEE WCONF, bird species recognition at IEEE ASIACON and exoplanet exploration at ICDAI.
 
