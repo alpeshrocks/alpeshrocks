@@ -1,57 +1,44 @@
-# Hi, I'm Alpesh 👋
+<a href="https://alpesh.me">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/kyoto-night.png">
+    <img src="./assets/kyoto-day.png" width="100%" alt="Alpesh Shinde · AI engineer in Los Angeles · Visit my portfolio at alpesh.me">
+  </picture>
+</a>
 
-**I build AI agents, and the parts around them that make them safe to use: evals, permissions, approvals and crash recovery.**
+[Portfolio](https://alpesh.me) · [LinkedIn](https://www.linkedin.com/in/alpeshshinde/) · [Pull requests](https://github.com/search?q=author%3Aalpeshrocks+is%3Apublic&type=pullrequests)
 
-MS in Computer Science (Data Science), University of Southern California. Background in data engineering and full-stack development.
+I build AI agents and test what happens when they get things wrong.
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
-![SQL](https://img.shields.io/badge/SQL-003B57?logo=postgresql&logoColor=white)
-![Spark](https://img.shields.io/badge/Apache_Spark-E25A1C?logo=apachespark&logoColor=white)
-![Airflow](https://img.shields.io/badge/Apache_Airflow-017CEE?logo=apacheairflow&logoColor=white)
+In [one of my tests](https://github.com/alpeshrocks/enterprise-ops-agent#results), a local 7B model read an invoice and asked to issue a **$499 refund**. The person signed in had a **$100 limit**. My gateway paused the run for a finance manager to decide.
 
-## Agents tested with real models
+Across 27 tasks, I checked what actually changed in the database. With the rules in the prompt alone, Qwen made eight changes that broke policy. With the gateway enforcing the rules, it made **zero**. It still made two changes nobody asked for.
 
-Working apps with a web interface, scored on a local 7B model. Each README lists every failure, not only the wins.
+## Experiments on my MacBook
 
-| Project | What it does | What I found |
-| --- | --- | --- |
-| [enterprise-ops-agent](https://github.com/alpeshrocks/enterprise-ops-agent) | Handles customer requests across a CRM, billing and support, with permissions, manager approval and an audit log | Rules written only in the prompt were broken 8 times in 27 tasks. The same rules enforced by the server were never broken. |
-| [data-analyst-agent](https://github.com/alpeshrocks/data-analyst-agent) | Answers business questions by writing SQL over a messy warehouse | The same model went from 4 to 31 correct answers out of 42 when the data was modelled clearly. |
+| What I tested | What happened |
+| --- | --- |
+| [Can a workflow survive a crash mid‑send?](https://github.com/alpeshrocks/durable-agent-orchestrator#measured) | I killed worker processes **388 times** across 200 scripted runs. All 200 matched the uninterrupted runs. The mock ledger recorded no duplicate sends. |
+| [How much does the SQL schema matter?](https://github.com/alpeshrocks/data-analyst-agent#results) | Qwen 2.5 Coder 7B answered **4 of 42** questions correctly on raw tables, **8** with written definitions and **31** with clean SQL views. |
+| [Does seeing both sides of a gap help?](https://github.com/alpeshrocks/diffusion-vs-gpt#what-i-found) | I trained a GPT and a masked diffusion model from scratch at 3.4M parameters each. On 32-token gaps, GPT matched **5.1%** of the missing tokens. Diffusion matched **3.3%** at 32 steps, even with both sides visible. |
 
-## Agent engineering
+## Open source
 
-Eight repositories that work as one system. The evaluation harness scores the other seven.
+Selected pull requests
 
-| Project | What it does | Measured result |
-| --- | --- | --- |
-| [agent-eval-harness](https://github.com/alpeshrocks/agent-eval-harness) | Runs any agent on a task suite and flags regressions | Confidence intervals on every score, and a pass/fail gate for CI |
-| [durable-agent-orchestrator](https://github.com/alpeshrocks/durable-agent-orchestrator) | Multi-agent workflows that survive crashes and wait for a human | 200 of 200 runs resumed correctly after 388 forced kills, with no duplicated side effects |
-| [coding-agent-from-scratch](https://github.com/alpeshrocks/coding-agent-from-scratch) | Terminal coding agent with a sandbox, no framework | A verification gate cut false "done" claims from 12 of 12 to 4 of 12 |
-| [injection-redteam-guardrails](https://github.com/alpeshrocks/injection-redteam-guardrails) | Prompt-injection tests and defences | Layered defences cut worst-case attack success from 100% to 11.4% |
-| [fpga-toolchain-mcp](https://github.com/alpeshrocks/fpga-toolchain-mcp) | MCP server for open-source chip design tools | Results 20.7 times smaller than the raw tool logs |
-| [agentic-rag-measured](https://github.com/alpeshrocks/agentic-rag-measured) | Retrieval where each technique has to earn its place | Only 1 of 10 comparisons showed a clear gain, and the README says so |
-| [agent-memory-system](https://github.com/alpeshrocks/agent-memory-system) | Long-term memory with rules for writing, recalling and forgetting | 72% of answers supported using 54 tokens, against 363 for full history |
-| [gpt-from-scratch-toolcalling](https://github.com/alpeshrocks/gpt-from-scratch-toolcalling) | A 3.4M-parameter GPT trained on a laptop to call tools | 100% valid JSON with constrained decoding |
+- **[vLLM](https://github.com/vllm-project/vllm/pull/77889)** · If generation stops halfway through a tool name, drop the unfinished call before it reaches the client.
+- **[Google ADK](https://github.com/google/adk-python/pull/8946)** · Keep a workflow’s answer during evaluation when the agent has no system instruction.
+- **[LlamaIndex](https://github.com/run-llama/llama_index/pull/25144)** · Let each MCP tool call start with a fresh workflow so callers can keep their state separate.
 
-Most results in this table come from scripted or simulated agents, which test the machinery rather than a language model. Each README says exactly what was run and what was not. Start with the [system overview](https://github.com/alpeshrocks/portfolio-profile).
+<details>
+<summary><strong>More projects, research and earlier work</strong></summary>
 
-## Products and earlier work
+- I built an [evaluation harness](https://github.com/alpeshrocks/agent-eval-harness) with confidence intervals and CI regression checks. The [system overview](https://github.com/alpeshrocks/portfolio-profile) connects it to my experiments in [retrieval](https://github.com/alpeshrocks/agentic-rag-measured), [memory](https://github.com/alpeshrocks/agent-memory-system), [prompt injection](https://github.com/alpeshrocks/injection-redteam-guardrails) and [coding agents](https://github.com/alpeshrocks/coding-agent-from-scratch).
+- I trained a [small GPT to call tools](https://github.com/alpeshrocks/gpt-from-scratch-toolcalling) and built an [MCP server for FPGA tools](https://github.com/alpeshrocks/fpga-toolchain-mcp). [CircuitSense](https://github.com/alpeshrocks/CircuitSense) brings my C++ and Python work into chip design.
+- At USC, I worked on the VIBE dashboard for live AV monitoring across 260+ classrooms. I have an MS in Computer Science (Data Science) from USC and a background in data engineering and full-stack development.
+- My research includes papers on Unity ML-Agents at IEEE WCONF, bird species recognition at IEEE ASIACON and exoplanet exploration at ICDAI.
 
-- **[CircuitSense](https://github.com/alpeshrocks/CircuitSense)**: a small chip-analysis pipeline in C++ and Python, with an agent that uses tools to suggest design improvements.
-- **VIBE Dashboard**, USC ITS: live microphone and AV monitoring for more than 260 classrooms, built with React, Node.js, MongoDB and Power BI.
-- **[LA Food Scenes](https://github.com/alpeshrocks/LA_food_scenes)**: restaurant trends gathered from several public sources.
+</details>
 
-## Research and certifications
+---
 
-- Papers at IEEE WCONF 2024 (Unity ML-Agents), IEEE ASIACON 2024 (bird species recognition) and ICDAI 2024 (exoplanet exploration).
-- Microsoft certifications: DP-100, DP-203, AI-203 and PL-300.
-
-## Away from the keyboard
-
-National-level skater, football player and traveller. I also started a grocery delivery service that supported families during the COVID-19 lockdowns.
-
-*Build things that matter. Leave systems better than you found them.*
+I’ve competed in skating at the national level. I also play football and love to travel. I hid five passport stamps in [a walk through Kyoto](https://alpesh.me). Find them all to unlock the moon garden.
