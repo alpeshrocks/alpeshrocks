@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="218" viewBox="0 0 660 218" role="img" aria-labelledby="title desc">
+  <title id="title">Correct answers on 42 warehouse questions</title>
+  <desc id="desc">Qwen 2.5 Coder 7B got 4 correct from raw tables, 9 on agent-built views with definitions, 11 on agent-built views without definitions, 21 on fixed-rule views and 31 on hand-written views.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; font-size: 19px; fill: #f8eedf }
+    .num { font-weight: 600; font-variant-numeric: tabular-nums; text-anchor: end }
+    .head { font-size: 17px; font-weight: 600; fill: #c1d8dc }
+  </style>
+  <rect width="660" height="218" fill="#122739" rx="10"/>
+  <text x="20" y="29" class="head">Warehouse setup</text>
+  <text x="638" y="29" class="head" text-anchor="end">Correct out of 42</text>
+  <path stroke="#405866" d="M20 43H640"/>
+  <g transform="translate(0 57)">
+    <text x="20" y="16">Raw tables</text>
+    <path fill="#9dc3d3" d="M212 0h7v19h-7ZM221 0h7v19h-7ZM230 0h7v19h-7ZM239 0h7v19h-7Z"/>
+    <path fill="#354e60" d="M248 0h7v19h-7ZM257 0h7v19h-7ZM266 0h7v19h-7ZM275 0h7v19h-7ZM284 0h7v19h-7ZM293 0h7v19h-7ZM302 0h7v19h-7ZM311 0h7v19h-7ZM320 0h7v19h-7ZM329 0h7v19h-7ZM338 0h7v19h-7ZM347 0h7v19h-7ZM356 0h7v19h-7ZM365 0h7v19h-7ZM374 0h7v19h-7ZM383 0h7v19h-7ZM392 0h7v19h-7ZM401 0h7v19h-7ZM410 0h7v19h-7ZM419 0h7v19h-7ZM428 0h7v19h-7ZM437 0h7v19h-7ZM446 0h7v19h-7ZM455 0h7v19h-7ZM464 0h7v19h-7ZM473 0h7v19h-7ZM482 0h7v19h-7ZM491 0h7v19h-7ZM500 0h7v19h-7ZM509 0h7v19h-7ZM518 0h7v19h-7ZM527 0h7v19h-7ZM536 0h7v19h-7ZM545 0h7v19h-7ZM554 0h7v19h-7ZM563 0h7v19h-7ZM572 0h7v19h-7ZM581 0h7v19h-7Z"/>
+    <text x="638" y="16" class="num">4</text>
+  </g>
+  <g transform="translate(0 89)">
+    <text x="20" y="16">Agent + definitions</text>
+    <path fill="#9dc3d3" d="M212 0h7v19h-7ZM221 0h7v19h-7ZM230 0h7v19h-7ZM239 0h7v19h-7ZM248 0h7v19h-7ZM257 0h7v19h-7ZM266 0h7v19h-7ZM275 0h7v19h-7ZM284 0h7v19h-7Z"/>
+    <path fill="#354e60" d="M293 0h7v19h-7ZM302 0h7v19h-7ZM311 0h7v19h-7ZM320 0h7v19h-7ZM329 0h7v19h-7ZM338 0h7v19h-7ZM347 0h7v19h-7ZM356 0h7v19h-7ZM365 0h7v19h-7ZM374 0h7v19h-7ZM383 0h7v19h-7ZM392 0h7v19h-7ZM401 0h7v19h-7ZM410 0h7v19h-7ZM419 0h7v19h-7ZM428 0h7v19h-7ZM437 0h7v19h-7ZM446 0h7v19h-7ZM455 0h7v19h-7ZM464 0h7v19h-7ZM473 0h7v19h-7ZM482 0h7v19h-7ZM491 0h7v19h-7ZM500 0h7v19h-7ZM509 0h7v19h-7ZM518 0h7v19h-7ZM527 0h7v19h-7ZM536 0h7v19h-7ZM545 0h7v19h-7ZM554 0h7v19h-7ZM563 0h7v19h-7ZM572 0h7v19h-7ZM581 0h7v19h-7Z"/>
+    <text x="638" y="16" class="num">9</text>
+  </g>
+  <g transform="translate(0 121)">
+    <text x="20" y="16">Agent alone</text>
+    <path fill="#9dc3d3" d="M212 0h7v19h-7ZM221 0h7v19h-7ZM230 0h7v19h-7ZM239 0h7v19h-7ZM248 0h7v19h-7ZM257 0h7v19h-7ZM266 0h7v19h-7ZM275 0h7v19h-7ZM284 0h7v19h-7ZM293 0h7v19h-7ZM302 0h7v19h-7Z"/>
+    <path fill="#354e60" d="M311 0h7v19h-7ZM320 0h7v19h-7ZM329 0h7v19h-7ZM338 0h7v19h-7ZM347 0h7v19h-7ZM356 0h7v19h-7ZM365 0h7v19h-7ZM374 0h7v19h-7ZM383 0h7v19h-7ZM392 0h7v19h-7ZM401 0h7v19h-7ZM410 0h7v19h-7ZM419 0h7v19h-7ZM428 0h7v19h-7ZM437 0h7v19h-7ZM446 0h7v19h-7ZM455 0h7v19h-7ZM464 0h7v19h-7ZM473 0h7v19h-7ZM482 0h7v19h-7ZM491 0h7v19h-7ZM500 0h7v19h-7ZM509 0h7v19h-7ZM518 0h7v19h-7ZM527 0h7v19h-7ZM536 0h7v19h-7ZM545 0h7v19h-7ZM554 0h7v19h-7ZM563 0h7v19h-7ZM572 0h7v19h-7ZM581 0h7v19h-7Z"/>
+    <text x="638" y="16" class="num">11</text>
+  </g>
+  <g transform="translate(0 153)">
+    <text x="20" y="16">Fixed rules</text>
+    <path fill="#ff9968" d="M212 0h7v19h-7ZM221 0h7v19h-7ZM230 0h7v19h-7ZM239 0h7v19h-7ZM248 0h7v19h-7ZM257 0h7v19h-7ZM266 0h7v19h-7ZM275 0h7v19h-7ZM284 0h7v19h-7ZM293 0h7v19h-7ZM302 0h7v19h-7ZM311 0h7v19h-7ZM320 0h7v19h-7ZM329 0h7v19h-7ZM338 0h7v19h-7ZM347 0h7v19h-7ZM356 0h7v19h-7ZM365 0h7v19h-7ZM374 0h7v19h-7ZM383 0h7v19h-7ZM392 0h7v19h-7Z"/>
+    <path fill="#354e60" d="M401 0h7v19h-7ZM410 0h7v19h-7ZM419 0h7v19h-7ZM428 0h7v19h-7ZM437 0h7v19h-7ZM446 0h7v19h-7ZM455 0h7v19h-7ZM464 0h7v19h-7ZM473 0h7v19h-7ZM482 0h7v19h-7ZM491 0h7v19h-7ZM500 0h7v19h-7ZM509 0h7v19h-7ZM518 0h7v19h-7ZM527 0h7v19h-7ZM536 0h7v19h-7ZM545 0h7v19h-7ZM554 0h7v19h-7ZM563 0h7v19h-7ZM572 0h7v19h-7ZM581 0h7v19h-7Z"/>
+    <text x="638" y="16" class="num">21</text>
+  </g>
+  <g transform="translate(0 185)">
+    <text x="20" y="16">Hand-written SQL</text>
+    <path fill="#ffe0a4" d="M212 0h7v19h-7ZM221 0h7v19h-7ZM230 0h7v19h-7ZM239 0h7v19h-7ZM248 0h7v19h-7ZM257 0h7v19h-7ZM266 0h7v19h-7ZM275 0h7v19h-7ZM284 0h7v19h-7ZM293 0h7v19h-7ZM302 0h7v19h-7ZM311 0h7v19h-7ZM320 0h7v19h-7ZM329 0h7v19h-7ZM338 0h7v19h-7ZM347 0h7v19h-7ZM356 0h7v19h-7ZM365 0h7v19h-7ZM374 0h7v19h-7ZM383 0h7v19h-7ZM392 0h7v19h-7ZM401 0h7v19h-7ZM410 0h7v19h-7ZM419 0h7v19h-7ZM428 0h7v19h-7ZM437 0h7v19h-7ZM446 0h7v19h-7ZM455 0h7v19h-7ZM464 0h7v19h-7ZM473 0h7v19h-7ZM482 0h7v19h-7Z"/>
+    <path fill="#354e60" d="M491 0h7v19h-7ZM500 0h7v19h-7ZM509 0h7v19h-7ZM518 0h7v19h-7ZM527 0h7v19h-7ZM536 0h7v19h-7ZM545 0h7v19h-7ZM554 0h7v19h-7ZM563 0h7v19h-7ZM572 0h7v19h-7ZM581 0h7v19h-7Z"/>
+    <text x="638" y="16" class="num">31</text>
+  </g>
+</svg>
